@@ -28,6 +28,16 @@ tableextension 83804 "Notification Entry WFE" extends "Notification Entry"
         exit(NotificationEntryHlpWFE.GetRecordToApprove(Rec));
     end;
 
+    procedure GetVendorLedgerEntryStatusWFE(RecordToApprove: RecordId; var IsOpen: Boolean; var OnHold: Code[3])
+    begin
+        NotificationEntryHlpWFE.GetVendorLedgerEntryStatus(RecordToApprove, IsOpen, OnHold);
+    end;
+
+    procedure ShowVendorLedgerEntryWFE(RecordToApprove: RecordId)
+    begin
+        NotificationEntryHlpWFE.ShowVendorLedgerEntry(RecordToApprove);
+    end;
+
     procedure RunCurrentNotificationViaDispatcherWFE()
     begin
         NotificationEntryHlpWFE.RunCurrentNotificationViaDispatcher(Rec);
@@ -41,5 +51,10 @@ tableextension 83804 "Notification Entry WFE" extends "Notification Entry"
     procedure ShowRecordToApproveWFE()
     begin
         NotificationEntryHlpWFE.ShowRecordToApprovevar(Rec);
+    end;
+
+    procedure ShowApprovalUserSetupWFE()
+    begin
+        NotificationEntryHlpWFE.ShowApprovalUserSetup(Rec);
     end;
 }

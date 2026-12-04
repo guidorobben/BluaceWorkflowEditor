@@ -16,9 +16,9 @@ page 83806 "Approval Entry Part WFE"
     {
         area(Content)
         {
-            group(General)
+            group(Document)
             {
-                Caption = 'General';
+                Caption = 'Document';
 
                 field(ApprovalStatus; ApprovalStatus)
                 {
@@ -45,11 +45,26 @@ page 83806 "Approval Entry Part WFE"
                     begin
                         PageManagement.PageRun(RecordToApprove);
                     end;
-
                 }
-                field(RecipientEmailAddressControl; RecipientEmailAddress)
+                field(VendorLedgerEntryOpenControl; VendorLedgerEntryOpen)
                 {
-                    Caption = 'Recipient Email Address';
+                    Caption = 'Open';
+                    ToolTip = 'Specifies whether the vendor ledger entry of the record to approve is open. No when the record to approve has no vendor ledger entry.';
+
+                    trigger OnDrillDown()
+                    begin
+                        CurrNotificationEntry.ShowVendorLedgerEntryWFE(RecordToApprove);
+                    end;
+                }
+                field(VendorLedgerEntryOnHoldControl; VendorLedgerEntryOnHold)
+                {
+                    Caption = 'On Hold';
+                    ToolTip = 'Specifies the on hold code of the vendor ledger entry of the record to approve.';
+
+                    trigger OnDrillDown()
+                    begin
+                        CurrNotificationEntry.ShowVendorLedgerEntryWFE(RecordToApprove);
+                    end;
                 }
                 // field(JobQueueEntryNotificationCountControl; JobQueueEntryNotificationCount)
                 // {
@@ -60,6 +75,26 @@ page 83806 "Approval Entry Part WFE"
                 //     Caption = 'Posted Notification Entries';
                 // }
             }
+            group(General)
+            {
+                Caption = 'User';
+
+                field(RecipientUserIDControl; CurrNotificationEntry."Recipient User ID")
+                {
+                    Caption = 'Recipient User ID';
+                    ToolTip = 'Specifies the user who receives the notification.';
+
+                    trigger OnDrillDown()
+                    begin
+                        CurrNotificationEntry.ShowApprovalUserSetupWFE();
+                    end;
+                }
+                field(RecipientEmailAddressControl; RecipientEmailAddress)
+                {
+                    Caption = 'Recipient Email Address';
+                    ToolTip = 'Specifies the email address of the user who receives the notification, from the user setup.';
+                }
+            }
         }
     }
 
@@ -67,6 +102,8 @@ page 83806 "Approval Entry Part WFE"
         CurrNotificationEntry: Record "Notification Entry";
         RecordToApprove: RecordId;
         ApprovalStatus: Enum "Approval Status";
+        VendorLedgerEntryOpen: Boolean;
+        VendorLedgerEntryOnHold: Code[3];
         // JobQueueEntryNotificationCount: Integer;
         // SendNotificationEntries: Integer;
         RecipientEmailAddress: Text;
@@ -127,6 +164,7 @@ page 83806 "Approval Entry Part WFE"
 
         if not FoundRecord then
             ClearData();
+        CurrNotificationEntry.GetVendorLedgerEntryStatusWFE(RecordToApprove, VendorLedgerEntryOpen, VendorLedgerEntryOnHold);
         CurrPage.Update(false);
     end;
 
@@ -164,6 +202,8 @@ page 83806 "Approval Entry Part WFE"
     begin
         ApprovalStatus := ApprovalStatus::" ";
         RecipientEmailAddress := '';
+        VendorLedgerEntryOpen := false;
+        VendorLedgerEntryOnHold := '';
         // JobQueueEntryNotificationCount := 0;
         // SendNotificationEntries := 0;
         Clear(RecordToApprove);
