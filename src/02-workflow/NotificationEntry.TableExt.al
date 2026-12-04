@@ -18,6 +18,11 @@ tableextension 83804 "Notification Entry WFE" extends "Notification Entry"
         NotificationEntryHlpWFE.DeleteNotifications(Rec);
     end;
 
+    procedure DeleteNotificationsBeforeWFE()
+    begin
+        NotificationEntryHlpWFE.DeleteNotificationsBefore(Rec);
+    end;
+
     procedure GetRecordToApproveWFE(): RecordId
     begin
         exit(NotificationEntryHlpWFE.GetRecordToApprove(Rec));

@@ -58,6 +58,19 @@ pageextension 83809 "Notification Entries WFE" extends "Notification Entries"
                         NotificationEntry.DeleteNotificationsWFE();
                     end;
                 }
+                action(DeleteBeforeWFE)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Delete Notifications before Selected';
+                    Image = Delete;
+                    ToolTip = 'Deletes all notifications within the current filters created before the selected notification. You need to be approval administrator for this.';
+
+                    trigger OnAction()
+                    begin
+                        Rec.DeleteNotificationsBeforeWFE();
+                        CurrPage.Update(false);
+                    end;
+                }
                 action(DispatchCurrentWFE)
                 {
                     ApplicationArea = All;
@@ -111,6 +124,7 @@ pageextension 83809 "Notification Entries WFE" extends "Notification Entries"
                 actionref(DispatchCurrentWFE_Promoted; DispatchCurrentWFE) { }
                 actionref(DispatchAllWFE_Promoted; DispatchAllWFE) { }
                 actionref(DeleteWFE_Promoted; DeleteWFE) { }
+                actionref(DeleteBeforeWFE_Promoted; DeleteBeforeWFE) { }
             }
         }
     }
