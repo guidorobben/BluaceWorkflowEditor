@@ -4,8 +4,9 @@ page 83801 "Workflow Events WFE"
     Caption = 'Workflow Events';
     DeleteAllowed = true;
     InsertAllowed = false;
-    ModifyAllowed = false;
+    ModifyAllowed = true;
     PageType = List;
+    Permissions = tabledata "Workflow Event" = rimd;
     SourceTable = "Workflow Event";
     UsageCategory = Lists;
 

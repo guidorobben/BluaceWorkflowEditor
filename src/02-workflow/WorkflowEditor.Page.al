@@ -111,6 +111,12 @@ page 83805 "Workflow Editor WFE"
                     Image = List;
                     RunObject = page "Workflow Events WFE";
                 }
+                action(WorkflowResponses)
+                {
+                    Caption = 'Workflow Responses';
+                    Image = List;
+                    RunObject = page "Workflow Responses WFE";
+                }
                 action(WorkflowTableRelations)
                 {
                     Caption = 'Workflow Table Relations';
@@ -284,6 +290,7 @@ page 83805 "Workflow Editor WFE"
 
                     actionref(WorkflowSteps_Promoted; WorkflowSteps) { }
                     actionref(WorkflowEvents_Promoted; WorkflowEvents) { }
+                    actionref(WorkflowResponses_Promoted; WorkflowResponses) { }
                     actionref(WorkflowStepArguments_Promoted; WorkflowStepArguments) { }
                     actionref(WorkflowStepInstances_Promoted; WorkflowStepInstances) { }
                     actionref(WorkflowStepInstancesArchive_Promoted; WorkflowStepInstancesArchives) { }

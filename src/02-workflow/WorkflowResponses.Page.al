@@ -1,11 +1,12 @@
-page 83817 "Workflow Response WFE"
+page 83817 "Workflow Responses WFE"
 {
     ApplicationArea = All;
-    Caption = 'Workflow Response';
-    Editable = false;
+    Caption = 'Workflow Responses';
+    Editable = true;
     PageType = List;
     SourceTable = "Workflow Response";
     UsageCategory = Lists;
+    Permissions = tabledata "Workflow Response" = rimd;
 
     layout
     {

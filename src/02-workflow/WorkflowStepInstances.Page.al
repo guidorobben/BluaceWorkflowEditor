@@ -369,7 +369,7 @@ page 83804 "Workflow Step Instances WFE"
         if Rec.Type = Rec.Type::Response then
             if WorkflowResponse.Get(Rec."Function Name") then begin
                 WorkflowResponse.SetRecFilter();
-                Page.RunModal(Page::"Workflow Response WFE", WorkflowResponse);
+                Page.RunModal(Page::"Workflow Responses WFE", WorkflowResponse);
             end;
     end;
 }
