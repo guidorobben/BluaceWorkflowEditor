@@ -18,7 +18,7 @@ codeunit 83834 "Workflow Tree Hlp WFE"
             WorkflowTree.Type::Response:
                 begin
                     WorkflowResponse.SetRange("Function Name", WorkflowTree."Function Name");
-                    Page.Run(Page::"Workflow Response WFE", WorkflowResponse);
+                    Page.Run(Page::"Workflow Responses WFE", WorkflowResponse);
                 end;
         // rec.type::Argument:
         //     begin
