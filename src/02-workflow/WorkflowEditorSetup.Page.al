@@ -16,6 +16,7 @@ page 83807 "Workflow Editor Setup WFE"
 
                 field("Disable Mail Notifications"; Rec."Disable Mail Notifications") { }
                 field("Allow approving Not Admin"; Rec."Allow approving Not Admin") { }
+                field("Skip Auto. Approve When Approver"; Rec."Skip Auto. Approve When Approver") { }
                 field("Log Workflow Events"; Rec."Log Workflow Events") { }
                 field("Debug Modify Purchase Header"; Rec."Debug Modify Purchase Header") { }
                 field("Debug Modify Purch. Inv Header"; Rec."Debug Modify Purch. Inv Header") { }

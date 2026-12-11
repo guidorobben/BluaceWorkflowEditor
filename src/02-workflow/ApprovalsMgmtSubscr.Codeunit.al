@@ -42,6 +42,21 @@ codeunit 83800 "Approvals Mgmt Subscr. WFE"
             IsHandled := true;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", OnBeforeApprovalEntryInsert, '', false, false)]
+    local procedure OnBeforeApprovalEntryInsert(var ApprovalEntry: Record "Approval Entry"; ApprovalEntryArgument: Record "Approval Entry"; WorkflowStepArgument: Record "Workflow Step Argument"; ApproverId: Code[50]; var IsHandled: Boolean)
+    var
+        WorkflowEditorSetup: Record "Workflow Editor Setup WFE";
+    begin
+        WorkflowEditorSetup.SetLoadFields("Skip Auto. Approve When Approver");
+        if not WorkflowEditorSetup.Get() then
+            exit;
+
+        if ApprovalEntry.Status = ApprovalEntry.Status::Approved then
+            if ApproverId = UserId() then
+                if WorkflowEditorSetup."Skip Auto. Approve When Approver" then
+                    ApprovalEntry.Status := ApprovalEntry.Status::Created;
+    end;
+
     local procedure DisableMail(var WorkflowEditorSetup: Record "Workflow Editor Setup WFE"; var IsHandled: Boolean)
     begin
         if WorkflowEditorSetup."Disable Mail Notifications" then
