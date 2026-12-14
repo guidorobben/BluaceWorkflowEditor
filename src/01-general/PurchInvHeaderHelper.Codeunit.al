@@ -18,10 +18,10 @@ codeunit 83815 "Purch. Inv. Header Helper WFE"
         RecordRestrictionMgt.AllowRecordUsage(PurchInvHeader);
     end;
 
-    procedure RestrictRecordUsage(var PurchInvHeader: Record "Purch. Inv. Header")
-    begin
-        RestrictRecordUsage(PurchInvHeader, '');
-    end;
+    // procedure RestrictRecordUsage(var PurchInvHeader: Record "Purch. Inv. Header")
+    // begin
+    //     RestrictRecordUsage(PurchInvHeader, '');
+    // end;
 
     procedure RestrictRecordUsage(var PurchInvHeader: Record "Purch. Inv. Header"; RestrictionDetails: Text)
     var
@@ -65,8 +65,8 @@ codeunit 83815 "Purch. Inv. Header Helper WFE"
 
         InfoDialog.AddHeader('Purchase Invoice');
         InfoDialog.Add('Record Restriction', RestrictionMgt.RecordHasUsageRestrictions(PurchInvHeader), "Info Dialog Event Code WFE"::"Record Restriction");
-        InfoDialog.Add('Vendor Ledger Entries', VendorLedgerEntryCount(PurchInvHeader));
-        InfoDialog.Add('Vendor Ledger Entries On Hold', VendorLedgerEntryOnHold(PurchInvHeader));
+        InfoDialog.Add('Vendor Ledger Entries', VendorLedgerEntryCount(PurchInvHeader), "Info Dialog Event Code WFE"::"Vendor Ledger Entries");
+        InfoDialog.Add('Vendor Ledger Entries On Hold', VendorLedgerEntryOnHold(PurchInvHeader), "Info Dialog Event Code WFE"::"Vendor Ledger Entries");
 
         InfoDialog.OpenInfoDialog();
     end;
@@ -156,12 +156,19 @@ codeunit 83815 "Purch. Inv. Header Helper WFE"
     begin
         OnHold := '';
 
+        VendorLedgerEntry.SetLoadFields("On Hold");
+        if VendorLedgerEntry.Get(PurchInvHeader."Vendor Ledger Entry No.") then
+            exit(VendorLedgerEntry."On Hold");
+    end;
+
+    procedure OpenVendorLedgerEntries(var PurchInvHeader: Record "Purch. Inv. Header")
+    var
+        VendorLedgerEntry: Record "Vendor Ledger Entry";
+        PageManagement: Codeunit "Page Management";
+    begin
         VendorLedgerEntry.SetCurrentKey("Vendor No.", "Posting Date", "Currency Code");
         VendorLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
         VendorLedgerEntry.SetRange("Posting Date", PurchInvHeader."Posting Date");
-        VendorLedgerEntry.SetFilter("On Hold", '<>%1', '');
-        VendorLedgerEntry.SetLoadFields("On Hold");
-        if VendorLedgerEntry.FindFirst() then
-            exit(VendorLedgerEntry."On Hold");
+        PageManagement.PageRunList(VendorLedgerEntry);
     end;
 }

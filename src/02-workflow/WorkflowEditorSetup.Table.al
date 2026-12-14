@@ -56,7 +56,7 @@ table 83801 "Workflow Editor Setup WFE"
             Caption = 'Allow approving when not Admin';
             ToolTip = 'Specifies whether users who are not administrators are allowed to approve.';
         }
-        field(80; "Skip Auto. Approve When Approver"; Boolean)
+        field(80; "Skip Auto. Appr. When Approver"; Boolean)
         {
             Caption = 'Skip auto. approve when approver';
 #pragma warning disable AC0015

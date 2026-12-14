@@ -42,8 +42,8 @@ codeunit 83827 "Purch. Cr. Memo Hdr. Hlp. WFE"
 
         InfoDialog.AddHeader('Purchase Credit Memo');
         InfoDialog.Add('Record Restriction', RestrictionMgt.RecordHasUsageRestrictions(PurchCrMemoHdr), "Info Dialog Event Code WFE"::"Record Restriction");
-        InfoDialog.Add('Vendor Ledger Entries', VendorLedgerEntryCount(PurchCrMemoHdr));
-        InfoDialog.Add('Vendor Ledger Entries On Hold', VendorLedgerEntryOnHold(PurchCrMemoHdr));
+        InfoDialog.Add('Vendor Ledger Entries', VendorLedgerEntryCount(PurchCrMemoHdr), "Info Dialog Event Code WFE"::"Vendor Ledger Entries");
+        InfoDialog.Add('Vendor Ledger Entries On Hold', VendorLedgerEntryOnHold(PurchCrMemoHdr), "Info Dialog Event Code WFE"::"Vendor Ledger Entries");
 
         InfoDialog.OpenInfoDialog();
     end;
@@ -74,12 +74,8 @@ codeunit 83827 "Purch. Cr. Memo Hdr. Hlp. WFE"
     begin
         OnHold := '';
 
-        VendorLedgerEntry.SetCurrentKey("Vendor No.", "Posting Date", "Currency Code");
-        VendorLedgerEntry.SetRange("Document No.", PurchCrMemoHdr."No.");
-        VendorLedgerEntry.SetRange("Posting Date", PurchCrMemoHdr."Posting Date");
-        VendorLedgerEntry.SetFilter("On Hold", '<>%1', '');
         VendorLedgerEntry.SetLoadFields("On Hold");
-        if VendorLedgerEntry.FindFirst() then
+        if VendorLedgerEntry.Get(PurchCrMemoHdr."Vendor Ledger Entry No.") then
             exit(VendorLedgerEntry."On Hold");
     end;
 
@@ -163,5 +159,16 @@ codeunit 83827 "Purch. Cr. Memo Hdr. Hlp. WFE"
     begin
         TestIsApprovalAdministrator();
         RecordRestrictionMgt.RestrictRecordUsage(PurchCrMemoHdr, RestrictionDetails);
+    end;
+
+    procedure OpenVendorLedgerEntries(var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.")
+    var
+        VendorLedgerEntry: Record "Vendor Ledger Entry";
+        PageManagement: Codeunit "Page Management";
+    begin
+        VendorLedgerEntry.SetCurrentKey("Vendor No.", "Posting Date", "Currency Code");
+        VendorLedgerEntry.SetRange("Document No.", PurchCrMemoHdr."No.");
+        VendorLedgerEntry.SetRange("Posting Date", PurchCrMemoHdr."Posting Date");
+        PageManagement.PageRunList(VendorLedgerEntry);
     end;
 }

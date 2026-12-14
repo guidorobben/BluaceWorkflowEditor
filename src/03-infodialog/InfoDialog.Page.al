@@ -32,6 +32,8 @@ page 83812 "Info Dialog WFE"
                 }
                 field("Event Code"; Rec."Event Code")
                 {
+                    Visible = false;
+
                     trigger OnDrillDown()
                     begin
                         ActivateEventCode();

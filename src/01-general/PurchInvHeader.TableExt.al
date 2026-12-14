@@ -22,4 +22,9 @@ tableextension 83805 "Purch. Inv. Header WFE" extends "Purch. Inv. Header"
     begin
         PurchInvHeaderHelperWFE.RestrictRecordUsage(xRec, 'Manual restriction by user');
     end;
+
+    procedure OpenVendorLedgerEntriesWFE()
+    begin
+        PurchInvHeaderHelperWFE.OpenVendorLedgerEntries(Rec);
+    end;
 }

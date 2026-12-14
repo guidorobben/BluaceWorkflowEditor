@@ -22,4 +22,9 @@ tableextension 83809 "Purch. Cr. Memo Hdr. WFE" extends "Purch. Cr. Memo Hdr."
     begin
         PurchCrMemoHdrHlpWFE.RestrictRecordUsage(xRec, 'Manual restriction by user');
     end;
+
+    procedure OpenVendorLedgerEntriesWFE()
+    begin
+        PurchCrMemoHdrHlpWFE.OpenVendorLedgerEntries(Rec);
+    end;
 }

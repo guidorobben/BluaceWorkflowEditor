@@ -47,13 +47,13 @@ codeunit 83800 "Approvals Mgmt Subscr. WFE"
     var
         WorkflowEditorSetup: Record "Workflow Editor Setup WFE";
     begin
-        WorkflowEditorSetup.SetLoadFields("Skip Auto. Approve When Approver");
+        WorkflowEditorSetup.SetLoadFields("Skip Auto. Appr. When Approver");
         if not WorkflowEditorSetup.Get() then
             exit;
 
         if ApprovalEntry.Status = ApprovalEntry.Status::Approved then
             if ApproverId = UserId() then
-                if WorkflowEditorSetup."Skip Auto. Approve When Approver" then
+                if WorkflowEditorSetup."Skip Auto. Appr. When Approver" then
                     ApprovalEntry.Status := ApprovalEntry.Status::Created;
     end;
 

@@ -22,6 +22,8 @@ codeunit 83814 "Info Dialog Subscr. WFE"
                 OpenRecordRestriction(RecordInfo);
             EventCode::"Approval Entries":
                 OpenApprovalEntries(RecordInfo);
+            EventCode::"Vendor Ledger Entries":
+                OpenVendorLedgerEntries(RecordInfo);
         end;
     end;
 
@@ -121,5 +123,28 @@ codeunit 83814 "Info Dialog Subscr. WFE"
         SourceVariant := RecordInfo.SourceRecord();
         SourceRecordRef.GetTable(SourceVariant);
         ApprovalMgt.OpenApprovalEntries(SourceRecordRef.RecordId().TableNo(), SourceRecordRef.RecordId());
+    end;
+
+    local procedure OpenVendorLedgerEntries(var RecordInfo: Codeunit "Record Info WFE")
+    var
+        PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
+        PurchInvHeader: Record "Purch. Inv. Header";
+        SourceRecordRef: RecordRef;
+        SourceVariant: Variant;
+    begin
+        SourceVariant := RecordInfo.SourceRecord();
+        SourceRecordRef.GetTable(SourceVariant);
+        case SourceRecordRef.Number() of
+            Database::"Purch. Inv. Header":
+                begin
+                    PurchInvHeader := SourceRecordRef;
+                    PurchInvHeader.OpenVendorLedgerEntriesWFE();
+                end;
+            Database::"Purch. Cr. Memo Hdr.":
+                begin
+                    PurchCrMemoHdr := SourceRecordRef;
+                    PurchCrMemoHdr.OpenRestrictedRecordWFE();
+                end;
+        end;
     end;
 }

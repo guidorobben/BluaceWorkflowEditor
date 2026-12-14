@@ -30,4 +30,8 @@ enum 83801 "Info Dialog Event Code WFE"
     {
         Caption = 'Approval Entries';
     }
+    value(70; "Vendor Ledger Entries")
+    {
+        Caption = 'Vendor Ledger Entries';
+    }
 }
