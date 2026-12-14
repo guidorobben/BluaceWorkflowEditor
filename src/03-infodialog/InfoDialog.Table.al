@@ -33,6 +33,11 @@ table 83803 "Info Dialog WFE"
             Caption = 'Header';
             ToolTip = 'Specifies the value of the Header field.', Comment = '%';
         }
+        field(110; Indentation; Integer)
+        {
+            Caption = 'Indentation';
+            ToolTip = 'Specifies the indentation level of the line.';
+        }
     }
 
     keys

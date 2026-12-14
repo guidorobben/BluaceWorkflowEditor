@@ -14,6 +14,10 @@ page 83812 "Info Dialog WFE"
         {
             repeater(General)
             {
+                IndentationColumn = Rec.Indentation;
+                IndentationControls = Name;
+                ShowAsTree = true;
+
                 field("Entry No."; Rec."Entry No.")
                 {
                     Visible = false;
@@ -40,6 +44,10 @@ page 83812 "Info Dialog WFE"
                     end;
                 }
                 field(Header; Rec.Header)
+                {
+                    Visible = false;
+                }
+                field(Indentation; Rec.Indentation)
                 {
                     Visible = false;
                 }

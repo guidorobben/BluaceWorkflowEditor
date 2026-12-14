@@ -6,12 +6,14 @@ codeunit 83809 "Info Dialog WFE"
     var
         TempBufferInfoDialog: Record "Info Dialog WFE";
         CurrentRecordInfo: Codeunit "Record Info WFE";
+        HeaderAdded: Boolean;
         LastEntryNo: Integer;
         PageCaption: Text;
 
     procedure Initialize()
     begin
         LastEntryNo := 0;
+        HeaderAdded := false;
         Clear(CurrentRecordInfo);
         TempBufferInfoDialog.DeleteAll(false);
     end;
@@ -98,8 +100,22 @@ codeunit 83809 "Info Dialog WFE"
         TempBufferInfoDialog.Validate(Name, Name);
         TempBufferInfoDialog.Validate("Value", Value);
         TempBufferInfoDialog.Validate(Header, Header);
+        TempBufferInfoDialog.Validate(Indentation, GetIndentation(Header));
         TempBufferInfoDialog.Validate("Event Code", EventCode);
         TempBufferInfoDialog.Insert(true);
+    end;
+
+    local procedure GetIndentation(Header: Boolean): Integer
+    begin
+        if Header then begin
+            HeaderAdded := true;
+            exit(0);
+        end;
+
+        if HeaderAdded then
+            exit(1);
+
+        exit(0);
     end;
 
     procedure SetCaption(CaptionText: Text)
