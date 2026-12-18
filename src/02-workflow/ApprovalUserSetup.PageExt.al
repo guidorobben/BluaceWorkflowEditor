@@ -60,6 +60,20 @@ pageextension 83811 "Approval User Setup WFE" extends "Approval User Setup"
                         UserManagement.DeleteMyApprovalSetup();
                     end;
                 }
+                action(TestJobQueuePermissionsWFE)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Test My Job Queue Permissions';
+                    Image = Permission;
+                    ToolTip = 'Checks whether you have the permissions that are required to run job queue entries.';
+
+                    trigger OnAction()
+                    var
+                        UserManagement: Codeunit "User Management WFE";
+                    begin
+                        UserManagement.TestJobQueuePermissions();
+                    end;
+                }
             }
         }
 
@@ -72,6 +86,7 @@ pageextension 83811 "Approval User Setup WFE" extends "Approval User Setup"
                 actionref(AddUserAsApprovalAdminWPEWFE_Promoted; AddUserAsApprovalAdminWFE) { }
                 actionref(DeleteUserAsApprovalAdminWFE_Promoted; DeleteUserAsApprovalAdminWFE) { }
                 actionref(DeleteApprovalUserSetupWFE_Promoted; DeleteApprovalUserSetupWFE) { }
+                actionref(TestJobQueuePermissionsWFE_Promoted; TestJobQueuePermissionsWFE) { }
             }
         }
     }
